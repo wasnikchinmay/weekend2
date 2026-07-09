@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Weekend Invitation</title>
+<style>
+body{margin:0;font-family:Arial,sans-serif;display:flex;justify-content:center;align-items:center;height:100vh;background:linear-gradient(135deg,#ff9ec4,#ffd6e8,#d9b3ff);overflow:hidden;color:#fff;text-align:center}
+.card{background:rgba(255,255,255,.18);backdrop-filter:blur(12px);padding:35px;border-radius:22px;max-width:420px;box-shadow:0 10px 35px rgba(0,0,0,.25)}
+button{margin:8px;padding:14px 24px;border:none;border-radius:30px;font-size:18px;cursor:pointer}
+.y{background:#4caf50;color:#fff} .l{background:#ff9800;color:#fff} .d{background:#9c27b0;color:#fff} .n{background:#666;color:#fff}
+.confetti{position:fixed;width:10px;height:10px;border-radius:50%;animation:fall 4s linear forwards}
+@keyframes fall{from{transform:translateY(-10vh)}to{transform:translateY(110vh) rotate(720deg)}}
+</style>
+</head>
+<body>
+<div class="card">
+<div id="q">
+<h1>Hey Mrina ❤️</h1>
+<p>I have a little question for you...</p>
+<h2>Would you like to spend this weekend with me?</h2>
+<button class="y" onclick="choose('Yes 💚')">Yes 💚</button>
+<button class="l" onclick="choose('Lunch 🍽️')">Lunch 🍽️</button>
+<button class="d" onclick="choose('Dinner 🌃')">Dinner 🌃</button><br>
+<button class="n" onclick="choose('No 😔')">No 😔</button>
+</div>
+<div id="r" style="display:none"></div>
+</div>
+<script>
+function send(ans){
+fetch("https://script.google.com/macros/s/AKfycbwz4o_t4fVDCXibQtHxuVNUTs1L0Dmf1iPZpyJ92dc9OwC_i4-HiFt2nIXq_PcEevJK/exec",{
+method:"POST",
+headers:{"Content-Type":"application/json"},
+body:JSON.stringify({answer:ans})
+}).catch(()=>{});
+}
+function conf(){
+for(let i=0;i<150;i++){let c=document.createElement('div');c.className='confetti';c.style.left=Math.random()*100+'vw';c.style.background=['#ff4081','#ffeb3b','#4caf50','#03a9f4','#e91e63'][Math.floor(Math.random()*5)];document.body.appendChild(c);}
+}
+function choose(ans){
+send(ans);
+document.getElementById('q').style.display='none';
+let r=document.getElementById('r');r.style.display='block';
+if(ans.startsWith('No')){r.innerHTML="<h1>😔</h1><p>That's okay.<br>Maybe next time.<br>Have a wonderful weekend. 🌸</p>";}
+else{conf();r.innerHTML="<h1>🌹 Yay! 🌹</h1><p>You chose <b>"+ans+"</b></p><p>You just made my day! ❤️<br>Looking forward to making beautiful memories together.</p>";}
+}
+</script>
+</body>
+</html>
